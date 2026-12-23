@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>¿Niño o niña? · Revelación de Ana &amp; Luis</title>
+<meta name="description" content="Sábado 20 de marzo de 2027 · 4:00 PM. Ana y Luis te invitan a descubrir si su bebé es niño o niña.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Niño o niña? 🤍 Revelación de Ana & Luis">
+<meta property="og:description" content="Sábado 20 de marzo de 2027 · 4:00 PM. ¡Ven a descubrirlo con nosotros!">
+<meta property="og:url" content="https://revelacion-ana-luis.prismainvitaciones.workers.dev/">
+<meta property="og:image" content="https://revelacion-ana-luis.prismainvitaciones.workers.dev/preview-revelacion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://revelacion-ana-luis.prismainvitaciones.workers.dev/preview-revelacion.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crema: #FBF6EC;
+    --avena: #EFE5D2;
+    --arena: #D9C7A7;
+    --salvia: #A8B89A;
+    --salvia-2: #7E9270;
+    --olivo: #3F4A3A;
+    --limon: #F2D98B;
+    --durazno: #F1C7A8;
+    --cielo: #BFD3DA;
+    --texto: #5B6352;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html.locked, html.locked body { overflow: hidden; }
+  body { font-family: 'Nunito', sans-serif; color: var(--olivo); background: var(--avena); min-height: 100vh; overflow-x: hidden; }
+  .serif { font-family: 'Fraunces', serif; }
+
+  /* Fondo con manchitas suaves */
+  .fondo { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 10% 15%, rgba(168,184,154,.45), transparent 30%),
+      radial-gradient(circle at 92% 30%, rgba(242,217,139,.45), transparent 28%),
+      radial-gradient(circle at 15% 85%, rgba(241,199,168,.4), transparent 30%),
+      radial-gradient(circle at 88% 88%, rgba(191,211,218,.45), transparent 30%),
+      var(--avena); }
+
+  /* ---------- SOBRE DE ENTRADA ---------- */
+  #sobre { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 24px; background: var(--avena); transition: opacity .8s ease .6s, visibility .8s ease .6s; }
+  #sobre.abierto { opacity: 0; visibility: hidden; pointer-events: none; }
+  .sobre-txt { text-align: center; }
+  .sobre-txt small { font-weight: 800; letter-spacing: 4px; font-size: .72rem; text-transform: uppercase; color: var(--salvia-2); }
+  .sobre-txt h2 { font-family: 'Fraunces'; font-weight: 600; font-size: clamp(1.6rem, 6vw, 2.1rem); margin-top: 6px; }
+  .envelope { position: relative; width: min(82vw, 340px); aspect-ratio: 1.45; perspective: 900px; cursor: pointer; }
+  .env-cuerpo { position: absolute; inset: 0; background: #E4D6BB; border-radius: 10px; box-shadow: 0 24px 50px rgba(63,74,58,.25); overflow: hidden; }
+  .env-cuerpo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, #D8C7A6 50%, transparent 50.5%), linear-gradient(to top left, #D2C09E 50%, transparent 50.5%); }
+  .env-carta { position: absolute; left: 7%; right: 7%; top: 10%; height: 82%; background: var(--crema); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces'; font-size: 1.4rem; color: var(--salvia-2); opacity: 0; transition: transform .9s cubic-bezier(.2,.8,.2,1) .35s, opacity .3s ease .3s; z-index: 1; }
+  .env-frente { position: absolute; inset: 0; z-index: 2; border-radius: 10px; overflow: hidden; pointer-events: none; }
+  .env-frente::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, #E8DBC2 50%, transparent 50.5%) left / 50.5% 100% no-repeat, linear-gradient(to top left, #E2D3B6 50%, transparent 50.5%) right / 50.5% 100% no-repeat; }
+  .env-solapa { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 3; transform-origin: top; transition: transform .7s ease; }
+  .env-solapa::before { content: ''; position: absolute; inset: 0; background: #DCCBAA; clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 10px 10px 0 0; }
+  .sello { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); z-index: 4; width: 66px; height: 66px; border-radius: 50%; background: var(--salvia-2); color: var(--crema); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces'; font-weight: 700; font-size: 1.05rem; box-shadow: 0 0 0 5px rgba(126,146,112,.3), 0 6px 14px rgba(0,0,0,.2); transition: transform .4s ease, opacity .4s ease; animation: pulso 2s ease-in-out infinite; }
+  @keyframes pulso { 50% { box-shadow: 0 0 0 12px rgba(126,146,112,.12), 0 6px 14px rgba(0,0,0,.2); } }
+  #sobre.abriendo .sello { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  #sobre.abriendo .env-solapa { transform: rotateX(180deg); z-index: 0; }
+  #sobre.abriendo .env-carta { transform: translateY(-46%); opacity: 1; }
+  .sobre-pista { font-weight: 700; font-size: .85rem; color: var(--texto); }
+
+  /* ---------- APP ---------- */
+  .app { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; min-height: 100vh; padding: 22px 20px calc(110px + env(safe-area-inset-bottom)); }
+  .barra-sup { display: flex; justify-content: space-between; align-items: center; }
+  .marca { font-weight: 800; font-size: .78rem; letter-spacing: 3px; text-transform: uppercase; color: var(--salvia-2); }
+  .btn-musica { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--salvia); background: var(--crema); color: var(--olivo); font-size: 1rem; cursor: pointer; }
+  .btn-musica.on { animation: girar 5s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  .tab { display: none; animation: entrar .45s ease; }
+  .tab.activa { display: block; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .tarjeta { background: var(--crema); border-radius: 26px; padding: 24px 22px; box-shadow: 0 14px 34px rgba(63,74,58,.1); margin-top: 16px; }
+  .eyebrow { font-weight: 800; font-size: .7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--salvia-2); }
+  h2.t { font-family: 'Fraunces'; font-weight: 600; font-size: 1.7rem; line-height: 1.15; margin-top: 6px; }
+  .tarjeta p { line-height: 1.6; color: var(--texto); }
+
+  /* Inicio */
+  .hero { text-align: center; padding-top: 18px; }
+  .globos { position: relative; height: 210px; margin: 0 auto; width: 260px; }
+  .globo { position: absolute; border-radius: 50% 50% 48% 48%; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces'; font-weight: 700; color: var(--crema); animation: flotar 4s ease-in-out infinite; }
+  .globo::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 70px; background: rgba(63,74,58,.35); }
+  .globo::before { content: ''; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border: 6px solid transparent; border-bottom: 8px solid currentColor; }
+  .g1 { width: 120px; height: 140px; left: 70px; top: 6px; background: var(--salvia-2); font-size: 4rem; color: var(--salvia-2); }
+  .g1 span { color: var(--crema); }
+  .g2 { width: 70px; height: 82px; left: 8px; top: 60px; background: var(--limon); color: var(--limon); animation-delay: -1.5s; }
+  .g3 { width: 70px; height: 82px; right: 8px; top: 48px; background: var(--durazno); color: var(--durazno); animation-delay: -2.5s; }
+  @keyframes flotar { 50% { transform: translateY(-12px) rotate(2deg); } }
+  .hero .pre { font-weight: 700; color: var(--texto); margin-top: 8px; }
+  .hero h1 { font-family: 'Fraunces'; font-weight: 700; font-size: clamp(2.5rem, 11vw, 3.3rem); line-height: 1.02; margin-top: 6px; }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--salvia-2); }
+  .hero .papas { margin-top: 12px; font-size: 1.05rem; color: var(--texto); }
+  .hero .papas b { color: var(--olivo); }
+  .fecha-pill { display: inline-flex; gap: 10px; align-items: center; margin-top: 16px; background: var(--olivo); color: var(--crema); border-radius: 40px; padding: 11px 20px; font-weight: 700; font-size: .95rem; }
+  .cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .cuenta div { background: var(--avena); border-radius: 16px; padding: 12px 0 10px; text-align: center; }
+  .cuenta b { display: block; font-family: 'Fraunces'; font-weight: 600; font-size: 1.6rem; line-height: 1; }
+  .cuenta small { font-size: .62rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--salvia-2); }
+  .accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .acceso { border: none; cursor: pointer; text-align: left; font-family: 'Nunito'; background: var(--crema); border-radius: 20px; padding: 16px; box-shadow: 0 8px 20px rgba(63,74,58,.08); }
+  .acceso span { font-size: 1.5rem; }
+  .acceso b { display: block; margin-top: 6px; font-size: .95rem; }
+  .acceso small { color: var(--texto); font-size: .78rem; }
+
+  /* Detalles */
+  .dato { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px dashed var(--arena); }
+  .dato:last-child { border-bottom: none; padding-bottom: 0; }
+  .dato .ico { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--avena); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .dato b { display: block; font-size: 1rem; }
+  .dato p { font-size: .9rem; margin-top: 2px; }
+  .btn-linea { display: inline-block; margin-top: 8px; color: var(--salvia-2); font-weight: 800; font-size: .88rem; text-decoration: none; border-bottom: 2px solid var(--salvia); }
+  .puntos { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  .puntos div { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem; }
+  .puntos i { width: 22px; height: 22px; border-radius: 50%; display: block; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--arena); }
+
+  /* Juego */
+  .raspa-wrap { position: relative; margin-top: 16px; height: 170px; border-radius: 20px; overflow: hidden; background: var(--olivo); color: var(--crema); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+  .raspa-wrap .grande { font-family: 'Fraunces'; font-size: 1.5rem; font-weight: 600; }
+  .raspa-wrap p { color: rgba(251,246,236,.85); font-size: .9rem; margin-top: 4px; }
+  #raspa { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease; }
+  #raspa.fuera { opacity: 0; pointer-events: none; }
+  .votos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .voto { border: 2.5px solid transparent; cursor: pointer; font-family: 'Nunito'; border-radius: 22px; padding: 20px 10px; background: var(--avena); transition: .25s; }
+  .voto span { display: block; font-size: 2.2rem; }
+  .voto b { display: block; margin-top: 6px; font-size: 1.05rem; }
+  .voto small { color: var(--texto); font-size: .78rem; }
+  .voto.nino.si { background: #E3EDF0; border-color: var(--cielo); transform: translateY(-3px); }
+  .voto.nina.si { background: #F8E6DA; border-color: var(--durazno); transform: translateY(-3px); }
+  .tu-voto { text-align: center; margin-top: 14px; font-weight: 700; min-height: 1.4em; }
+
+  /* Confirmar */
+  .campo { margin-top: 16px; }
+  .campo label { display: block; font-size: .72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--salvia-2); margin-bottom: 7px; }
+  .campo input, .campo textarea { width: 100%; padding: 13px 15px; border-radius: 14px; border: 1.5px solid var(--arena); background: #fff; font-family: 'Nunito'; font-size: 1rem; color: var(--olivo); resize: none; }
+  .campo input:focus, .campo textarea:focus { outline: none; border-color: var(--salvia-2); }
+  .contador { display: flex; align-items: center; gap: 14px; }
+  .contador button { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--salvia-2); background: #fff; font-size: 1.3rem; font-weight: 700; color: var(--olivo); cursor: pointer; }
+  .contador b { font-family: 'Fraunces'; font-size: 1.6rem; min-width: 28px; text-align: center; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .seg button { border: 1.5px solid var(--arena); background: #fff; border-radius: 12px; padding: 10px 4px; font-family: 'Nunito'; font-weight: 700; font-size: .85rem; color: var(--olivo); cursor: pointer; }
+  .seg button.si { background: var(--olivo); color: var(--crema); border-color: var(--olivo); }
+  .btn-principal { width: 100%; margin-top: 20px; border: none; border-radius: 16px; padding: 16px; background: var(--salvia-2); color: #fff; font-family: 'Nunito'; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 10px 24px rgba(126,146,112,.4); }
+  .nota { text-align: center; font-size: .8rem; color: var(--texto); margin-top: 12px; }
+
+  /* ---------- MENÚ INFERIOR ---------- */
+  .menu { position: fixed; z-index: 50; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); width: min(calc(100% - 24px), 480px); display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(63,74,58,.94); backdrop-filter: blur(8px); border-radius: 24px; padding: 7px; box-shadow: 0 14px 30px rgba(63,74,58,.35); }
+  .menu button { border: none; background: none; color: rgba(251,246,236,.7); font-family: 'Nunito'; font-weight: 700; font-size: .7rem; padding: 7px 2px; border-radius: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: .25s; }
+  .menu button span { font-size: 1.2rem; }
+  .menu button.activo { background: var(--crema); color: var(--olivo); }
+
+  /* Confeti */
+  .confeti { position: fixed; top: -20px; z-index: 200; width: 10px; height: 14px; border-radius: 3px; pointer-events: none; animation: caer linear forwards; }
+  @keyframes caer { to { transform: translateY(110vh) rotate(720deg); } }
+
+  /* Computadora: un poco más amplio */
+  @media (min-width: 900px) {
+    .app { padding-top: 40px; }
+    .menu { bottom: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+
+<!-- SOBRE -->
+<div id="sobre">
+  <div class="sobre-txt">
+    <small>Tienes una invitación</small>
+    <h2>Ana &amp; Luis tienen una noticia</h2>
+  </div>
+  <div class="envelope" id="envelope" role="button" aria-label="Abrir invitación">
+    <div class="env-cuerpo"></div>
+    <div class="env-carta">¿niño o niña?</div>
+    <div class="env-frente"></div>
+    <div class="env-solapa"></div>
+    <div class="sello">A&amp;L</div>
+  </div>
+  <p class="sobre-pista">Toca el sello para abrir 🤍</p>
+</div>
+
+<div class="app">
+  <div class="barra-sup">
+    <span class="marca">Ana &amp; Luis · Revelación</span>
+    <button class="btn-musica" id="btnMusica" aria-label="Música">♪</button>
+  </div>
+
+  <!-- INICIO -->
+  <section class="tab activa" id="t-inicio">
+    <div class="hero">
+      <div class="globos">
+        <div class="globo g2"></div>
+        <div class="globo g1"><span>?</span></div>
+        <div class="globo g3"></div>
+      </div>
+      <p class="pre">Ven a descubrir con nosotros si es</p>
+      <h1>¿Niño <em>o</em> niña?</h1>
+      <p class="papas">Te invitan <b>Ana Gutiérrez</b> y <b>Luis Ramírez</b></p>
+      <div class="fecha-pill">📅 Sábado 20 de marzo · 4:00 PM</div>
+    </div>
+    <div class="tarjeta">
+      <p class="eyebrow" style="text-align:center">Faltan para saberlo</p>
+      <div class="cuenta">
+        <div><b id="cd-d">00</b><small>Días</small></div>
+        <div><b id="cd-h">00</b><small>Horas</small></div>
+        <div><b id="cd-m">00</b><small>Min</small></div>
+        <div><b id="cd-s">00</b><small>Seg</small></div>
+      </div>
+    </div>
+    <div class="accesos">
+      <button class="acceso" data-ir="t-juego"><span>🪙</span><b>Raspa y vota</b><small>¿Qué crees que será?</small></button>
+      <button class="acceso" data-ir="t-confirmar"><span>💌</span><b>Confirmar</b><small>Antes del 13 de marzo</small></button>
+    </div>
+  </section>
+
+  <!-- DETALLES -->
+  <section class="tab" id="t-detalles">
+    <div class="tarjeta">
+      <p class="eyebrow">Los detalles</p>
+      <h2 class="t">Todo lo que necesitas saber</h2>
+      <div class="dato"><div class="ico">📅</div><div><b>Sábado 20 de marzo de 2027</b><p>De 4:00 a 9:00 PM. La gran revelación será a las 6:00 PM en punto.</p></div></div>
+      <div class="dato"><div class="ico">🌿</div><div><b>Jardín El Encino</b><p>Calle Encino 22, Col. Tlalpan Centro, Ciudad de México</p><a class="btn-linea" href="https://www.google.com/maps/search/?api=1&query=Calle+Encino+22+Tlalpan+Ciudad+de+Mexico" target="_blank" rel="noopener">Abrir en Google Maps →</a></div></div>
+      <div class="dato"><div class="ico">👕</div><div><b>Ven del color de tu predicción</b><p>Un detalle, una prenda o un accesorio:</p>
+        <div class="puntos"><div><i style="background:var(--cielo)"></i>Si crees que es niño</div><div><i style="background:var(--durazno)"></i>Si crees que es niña</div></div></div></div>
+      <div class="dato"><div class="ico">🎁</div><div><b>Lluvia de pañales</b><p>Si quieres traer algo, un paquete de pañales (cualquier etapa) es el mejor regalo. ¡Cada paquete participa en una rifa!</p></div></div>
+    </div>
+  </section>
+
+  <!-- JUEGO -->
+  <section class="tab" id="t-juego">
+    <div class="tarjeta">
+      <p class="eyebrow">Juego</p>
+      <h2 class="t">Raspa con tu dedo</h2>
+      <p>¿Y si aquí está la respuesta? 👀</p>
+      <div class="raspa-wrap">
+        <div class="grande">🤫 ¡Aquí no está!</div>
+        <p>Nadie lo sabe todavía… ni los papás.<br>Lo descubriremos juntos el 20 de marzo.</p>
+        <canvas id="raspa"></canvas>
+      </div>
+    </div>
+    <div class="tarjeta">
+      <p class="eyebrow">Tu predicción</p>
+      <h2 class="t">¿Qué crees que será?</h2>
+      <div class="votos">
+        <button class="voto nino" data-v="Niño"><span>🧸</span><b>Niño</b><small>Equipo osito</small></button>
+        <button class="voto nina" data-v="Niña"><span>🌷</span><b>Niña</b><small>Equipo florecita</small></button>
+      </div>
+      <p class="tu-voto" id="tuVoto"></p>
+    </div>
+  </section>
+
+  <!-- CONFIRMAR -->
+  <section class="tab" id="t-confirmar">
+    <div class="tarjeta">
+      <p class="eyebrow">Confirma tu asistencia</p>
+      <h2 class="t">¿Nos acompañas a descubrirlo?</h2>
+      <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
+      <div class="campo"><label>¿Cuántos asisten?</label>
+        <div class="contador"><button type="button" id="menos">−</button><b id="personas">1</b><button type="button" id="mas">+</button></div></div>
+      <div class="campo"><label>Tu predicción</label>
+        <div class="seg" id="seg"><button type="button" data-v="Niño">🧸 Niño</button><button type="button" data-v="Niña">🌷 Niña</button><button type="button" data-v="Sorpresa" class="si">🤍 No sé</button></div></div>
+      <div class="campo"><label for="mensaje">Un mensaje para el bebé (opcional)</label><textarea id="mensaje" rows="2" placeholder="Ej. ¡Ya te queremos conocer!"></textarea></div>
+      <button class="btn-principal" id="btnConfirmar">Confirmar por WhatsApp 🤍</button>
+      <p class="nota">Confirma antes del sábado 13 de marzo de 2027</p>
+    </div>
+  </section>
+</div>
+
+<nav class="menu" id="menu">
+  <button data-tab="t-inicio" class="activo"><span>🏠</span>Inicio</button>
+  <button data-tab="t-detalles"><span>📍</span>Detalles</button>
+  <button data-tab="t-juego"><span>🪙</span>Juego</button>
+  <button data-tab="t-confirmar"><span>💌</span>Confirmar</button>
+</nav>
+
+<audio id="musica" loop preload="none"><source src="musica.mp3" type="audio/mpeg"></audio>
+
+<script>
+  // Número de WhatsApp que recibe las confirmaciones (cambiar por el real)
+  const WHATSAPP = '5215500000000';
+  const FECHA = new Date('2027-03-20T16:00:00-06:00');
+  const COLORES = ['#A8B89A', '#F2D98B', '#F1C7A8', '#BFD3DA', '#FBF6EC', '#7E9270'];
+
+  document.documentElement.classList.add('locked');
+
+  // Música
+  const audio = document.getElementById('musica');
+  const btnMusica = document.getElementById('btnMusica');
+  function tocar() { audio.play().then(() => btnMusica.classList.add('on')).catch(() => {}); }
+  btnMusica.addEventListener('click', () => { if (audio.paused) tocar(); else { audio.pause(); btnMusica.classList.remove('on'); } });
+
+  // Confeti
+  function confeti(n) {
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div');
+      c.className = 'confeti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = COLORES[i % COLORES.length];
+      c.style.animationDuration = (Math.random() * 2 + 2.2) + 's';
+      c.style.animationDelay = (Math.random() * .6) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  // Abrir sobre
+  const sobre = document.getElementById('sobre');
+  document.getElementById('envelope').addEventListener('click', () => {
+    if (sobre.classList.contains('abriendo')) return;
+    sobre.classList.add('abriendo');
+    tocar();
+    setTimeout(() => { sobre.classList.add('abierto'); document.documentElement.classList.remove('locked'); confeti(40); }, 1100);
+  });
+
+  // Menú de pestañas
+  const tabs = [...document.querySelectorAll('.tab')];
+  const botones = [...document.querySelectorAll('.menu button')];
+  function abrir(id) {
+    tabs.forEach(t => t.classList.toggle('activa', t.id === id));
+    botones.forEach(b => b.classList.toggle('activo', b.dataset.tab === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 't-juego') prepararRaspa();
+  }
+  botones.forEach(b => b.addEventListener('click', () => abrir(b.dataset.tab)));
+  document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => abrir(b.dataset.ir)));
+
+  // Cuenta regresiva
+  const pad = n => String(n).padStart(2, '0');
+  function cuenta() {
+    const d = Math.max(0, FECHA - new Date());
+    document.getElementById('cd-d').textContent = pad(Math.floor(d / 864e5));
+    document.getElementById('cd-h').textContent = pad(Math.floor(d / 36e5) % 24);
+    document.getElementById('cd-m').textContent = pad(Math.floor(d / 6e4) % 60);
+    document.getElementById('cd-s').textContent = pad(Math.floor(d / 1e3) % 60);
+  }
+  cuenta(); setInterval(cuenta, 1000);
+
+  // Raspadita
+  const canvas = document.getElementById('raspa');
+  const ctx = canvas.getContext('2d');
+  let listo = false, raspando = false, terminado = false;
+  function prepararRaspa() {
+    if (listo || terminado) return;
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+    ctx.scale(dpr, dpr);
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, '#D9C7A7'); g.addColorStop(.5, '#EFE5D2'); g.addColorStop(1, '#C9B591');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.fillStyle = 'rgba(63,74,58,.12)';
+    for (let i = 0; i < 160; i++) ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 2, 2);
+    ctx.fillStyle = '#3F4A3A'; ctx.textAlign = 'center';
+    ctx.font = '700 22px Fraunces, serif'; ctx.fillText('Raspa aquí ✨', r.width / 2, r.height / 2 + 4);
+    ctx.font = '700 13px Nunito, sans-serif'; ctx.fillText('con tu dedo o el mouse', r.width / 2, r.height / 2 + 28);
+    ctx.globalCompositeOperation = 'destination-out';
+    listo = true;
+  }
+  function raspar(e) {
+    if (!raspando || terminado) return;
+    const r = canvas.getBoundingClientRect();
+    ctx.beginPath(); ctx.arc(e.clientX - r.left, e.clientY - r.top, 24, 0, Math.PI * 2); ctx.fill();
+  }
+  function revisar() {
+    const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let vacio = 0;
+    for (let i = 3; i < d.length; i += 64) if (d[i] === 0) vacio++;
+    if (vacio / (d.length / 64) > 0.45 && !terminado) { terminado = true; canvas.classList.add('fuera'); confeti(30); }
+  }
+  canvas.addEventListener('pointerdown', e => { raspando = true; canvas.setPointerCapture(e.pointerId); raspar(e); });
+  canvas.addEventListener('pointermove', raspar);
+  canvas.addEventListener('pointerup', () => { raspando = false; revisar(); });
+  canvas.addEventListener('pointercancel', () => { raspando = false; });
+
+  // Votación
+  let prediccion = 'Sorpresa';
+  const tuVoto = document.getElementById('tuVoto');
+  const seg = [...document.querySelectorAll('#seg button')];
+  function elegir(v) {
+    prediccion = v;
+    document.querySelectorAll('.voto').forEach(b => b.classList.toggle('si', b.dataset.v === v));
+    seg.forEach(b => b.classList.toggle('si', b.dataset.v === v));
+    tuVoto.textContent = v === 'Niño' ? '¡Te uniste al equipo osito! 🧸' : v === 'Niña' ? '¡Te uniste al equipo florecita! 🌷' : '';
+  }
+  document.querySelectorAll('.voto').forEach(b => b.addEventListener('click', () => { elegir(b.dataset.v); confeti(14); }));
+  seg.forEach(b => b.addEventListener('click', () => elegir(b.dataset.v)));
+
+  // Confirmar
+  let personas = 1;
+  const pEl = document.getElementById('personas');
+  document.getElementById('menos').addEventListener('click', () => { if (personas > 1) pEl.textContent = --personas; });
+  document.getElementById('mas').addEventListener('click', () => { if (personas < 10) pEl.textContent = ++personas; });
+  document.getElementById('btnConfirmar').addEventListener('click', () => {
+    const inp = document.getElementById('nombre');
+    const nombre = inp.value.trim();
+    if (!nombre) { inp.focus(); inp.placeholder = 'Escribe tu nombre, por favor 🤍'; return; }
+    const msj = document.getElementById('mensaje').value.trim();
+    let t = '¡Hola! Confirmo mi asistencia a la revelación de Ana y Luis 🤍\nNombre: ' + nombre + '\nAsistentes: ' + personas;
+    t += '\nMi predicción: ' + (prediccion === 'Sorpresa' ? 'no sé, ¡que sea sorpresa!' : prediccion);
+    if (msj) t += '\nMensaje para el bebé: ' + msj;
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t), '_blank');
+  });
+</script>
+</body>
+</html>
